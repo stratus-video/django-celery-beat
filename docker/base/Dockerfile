@@ -2,7 +2,7 @@
 # Copyright (C) 2019 Sebastian Pipping <sebastian@pipping.org>
 # Licensed under the BSD License (3 clause, also known as the new BSD license)
 
-FROM python:3.12-slim
+FROM python:3.15.3-slim
 
 ENV PATH=${PATH}:/root/.local/bin
 
