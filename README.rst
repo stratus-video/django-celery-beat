@@ -305,18 +305,6 @@ pip command:
         $ pip install git+https://github.com/celery/django-celery-beat#egg=django-celery-beat
 
 
-Developing django-celery-beat
------------------------------
-
-To spin up a local development copy of django-celery-beat with Django admin at http://127.0.0.1:58000/admin/ run:
-
-.. code-block:: bash
-
-        $ docker-compose up --build
-
-Log-in as user ``admin`` with password ``admin``.
-
-
 TZ Awareness:
 -------------
 
