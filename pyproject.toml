@@ -93,9 +93,6 @@ lint.per-file-ignores."django_celery_beat/schedulers.py" = [
 lint.per-file-ignores."django_celery_beat/validators.py" = [
   "BLE001",
 ]
-lint.per-file-ignores."docker/base/celery.py" = [
-  "INP001",
-]
 lint.per-file-ignores."docs/conf.py" = [
   "INP001",
 ]
@@ -139,7 +136,6 @@ omit = [
   "*/site-packages/*",
   "*/pypy/*",
   "*/.tox/*",
-  "*/docker/*",
   "*/docs/*",
   "*/test_*.py",
 ]
