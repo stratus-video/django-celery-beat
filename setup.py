@@ -71,27 +71,16 @@ with open(os.path.join(here, PACKAGE, '__init__.py')) as meta_fh:
 # -*- Installation Requires -*-
 
 
-def strip_comments(line):
-    return line.split('#', 1)[0].strip()
-
-
-def _pip_requirement(req):
-    if req.startswith('-r '):
-        _, path = req.split()
-        return reqs(*path.split('/'))
-    return [req]
-
-
-def _reqs(*f):
-    return [
-        _pip_requirement(r) for r in (
-            strip_comments(line) for line in open(
-                os.path.join(os.getcwd(), 'requirements', *f)).readlines()
-        ) if r]
-
-
-def reqs(*f):
-    return [req for subreq in _reqs(*f) for req in subreq]
+INSTALL_REQUIRES = [
+    'celery>=5.2.3,<6.0',
+    'importlib-metadata<5.0; python_version<"3.8"',
+    'django-timezone-field>=5.0',
+    'backports.zoneinfo; python_version<"3.9"',
+    'tzdata',
+    'python-crontab>=2.3.4',
+    'cron-descriptor>=1.2.32,<2.0.0',
+    'Django>=2.2,<6.1',
+]
 
 # -*- Long Description -*-
 
@@ -121,7 +110,7 @@ setuptools.setup(
     platforms=['any'],
     license='BSD',
     python_requires='>=3.8',
-    install_requires=reqs('default.txt') + reqs('runtime.txt'),
+    install_requires=INSTALL_REQUIRES,
     classifiers=classifiers,
     entry_points={
         'celery.beat_schedulers': [
